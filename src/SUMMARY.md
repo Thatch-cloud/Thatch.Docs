@@ -23,6 +23,16 @@
 - [Billing & invoices](account/billing.md)
 - [Data residency](account/residency.md)
 
+# CI runners
+
+- [Overview](ci-runners/overview.md)
+- [Connecting GitHub](ci-runners/connecting-github.md)
+- [Choosing a size](ci-runners/sizes.md)
+- [The runner environment](ci-runners/environment.md)
+- [Billing & allowance](ci-runners/billing.md)
+- [Limits](ci-runners/limits.md)
+- [Troubleshooting](ci-runners/troubleshooting.md)
+
 # Support
 
 - [Troubleshooting](support/troubleshooting.md)
