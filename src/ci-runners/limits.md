@@ -14,7 +14,8 @@ is counted from when the machine is assigned to your job, so it includes boot.
 
 [[CONFIRM: job time limit. The default in code is 6 hours; production may differ.]]
 
-[[CONFIRM: what the job shows in GitHub after hitting the time limit (for example, a failed job or a lost runner), and whether the minutes are billed.]]
+In GitHub the job then fails, usually reported as the runner losing communication.
+It is billed up to the time limit, never beyond it.
 
 ## Sizes
 
@@ -22,7 +23,8 @@ Only the sizes listed in [Choosing a size](sizes.md) are available. A label for 
 size that does not exist is not run and the job stays queued in GitHub. See
 [Troubleshooting](troubleshooting.md).
 
-[[CONFIRM: what the customer sees in GitHub for an unavailable size.]]
+In GitHub the job shows "Waiting for a runner to pick up this job". GitHub cancels a
+job that has waited in the queue for 24 hours.
 
 ## Organisations only
 

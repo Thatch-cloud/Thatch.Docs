@@ -12,7 +12,8 @@ A job that stays queued is waiting. Check these in order:
    unlisted size is never picked up.
 3. **You are at your concurrent-job limit.** Jobs start as earlier ones finish. See
    [Limits](limits.md).
-4. **No monthly allowance, or it is used up.** See
+4. **No monthly allowance, or it is used up.** Runner minutes are turned on per
+   account by support. See
    [Billing & allowance](billing.md).
 5. **A large size is waiting for a free slot.** Larger sizes run on fewer machines.
    Try a smaller size to check.

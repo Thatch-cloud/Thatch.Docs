@@ -12,7 +12,8 @@ the price table in [Choosing a size](sizes.md).
 - A job is never billed for longer than its virtual machine was alive.
 - Every job and every re-run attempt is billed on its own.
 
-[[CONFIRM: whether virtual machine boot time before the job starts is included in the billed minutes. The code starts the clock at the job's started time as reported by GitHub.]]
+The clock starts when GitHub reports that your job has started on the runner, so time spent
+waiting in the queue and starting the virtual machine is not billed.
 
 ## Where you see it
 
@@ -35,4 +36,7 @@ Zealand time. See [Billing & invoices](../account/billing.md).
 - **Allowance used up:** new jobs wait in the queue until the next month or until
   the allowance is raised.
 
-[[CONFIRM: how a customer asks for or raises an allowance, and whether any default allowance is given on sign-up. Customers cannot currently see their allowance in the Portal.]]
+Runner minutes are enabled per account. A newly connected account has no allowance
+yet, so [contact support](../support/contact.md) to turn runner minutes on, or to raise
+your monthly allowance. Your allowance is not shown in the Console yet; support can
+tell you where you stand.

@@ -31,4 +31,14 @@ steps:
 - SSH is not available on the machine.
 - Disk space depends on the [size](sizes.md) you choose.
 
-[[CONFIRM: outbound network access from the runner (any egress limits), and whether job containers and service containers work as on GitHub-hosted runners.]]
+## Network
+
+- Jobs can reach the public internet over IPv4. IPv6 is not available.
+- Private and reserved address ranges (for example `10.0.0.0/8`, `172.16.0.0/12`,
+  `192.168.0.0/16` and `169.254.0.0/16`) cannot be reached from a job.
+- Outbound mail ports 25, 465 and 587 are blocked.
+- Network bandwidth is limited per job.
+- Nothing can connect in to a job from outside.
+
+Docker runs inside the virtual machine, so job containers (`container:`) and service
+containers (`services:`) work as they do on GitHub-hosted Linux runners.
