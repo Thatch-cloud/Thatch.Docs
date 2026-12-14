@@ -5,14 +5,16 @@
 Your account has a limit on how many jobs run at the same time. Extra jobs wait in
 the queue and start as earlier ones finish.
 
-[[CONFIRM: concurrent jobs. The default in code is 2 jobs per account; production may differ, and Thatch can set a different limit per account.]]
+An account runs **one job at a time** unless Thatch has set a higher limit for it.
+[Contact support](../support/contact.md) if you need more jobs to run in parallel.
 
 ## Job time limit
 
 A job that runs too long is stopped and its virtual machine is destroyed. The time
 is counted from when the machine is assigned to your job, so it includes boot.
 
-[[CONFIRM: job time limit. The default in code is 6 hours; production may differ.]]
+The time limit is **1 hour** per job. Split longer work into several jobs, or
+[contact support](../support/contact.md).
 
 In GitHub the job then fails, usually reported as the runner losing communication.
 It is billed up to the time limit, never beyond it.

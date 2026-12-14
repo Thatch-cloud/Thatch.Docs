@@ -38,7 +38,7 @@ The **Runners** page shows a message. The common ones:
 | GitHub did not confirm that you administer that installation | Connect with a GitHub account that is an owner of the organisation. |
 | The app is missing a permission | An owner of the organisation needs to accept the app's updated permissions on GitHub, then try again. |
 | The app installs on GitHub organisations, not personal accounts | Use an organisation. |
-| That GitHub installation is already linked to another Thatch tenant | [Contact support](../support/contact.md) to move it. |
+| That GitHub installation is already linked to another Thatch account | [Contact support](../support/contact.md) to move it. |
 | That installation was removed on GitHub | Install the app again. |
 | GitHub could not be reached | Wait a few minutes and try again. |
 
