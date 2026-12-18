@@ -7,7 +7,7 @@ You choose a runner size with the `runs-on` label. The label has the form
 |---|---:|---:|---:|---:|
 | `thatch-2vcpu-ubuntu-2404` | 2 | 6 GB | 20 GB | 0.008 |
 | `thatch-4vcpu-ubuntu-2404` | 4 | 12 GB | 150 GB | 0.016 |
-| `thatch-8vcpu-ubuntu-2404` | 8 | 24 GB | 300 GB | 0.032 |
+| `thatch-8vcpu-ubuntu-2404` | 8 | 24 GB | 150 GB | 0.032 |
 | `thatch-16vcpu-ubuntu-2404` | 16 | 48 GB | 600 GB | 0.064 |
 | `thatch-32vcpu-ubuntu-2404` | 32 | 96 GB | 1,200 GB | 0.112 |
 
