@@ -11,6 +11,11 @@
 
 <!-- TODO: response headers that report remaining quota, if any. -->
 
+## How long a call can run
+
+See [How long a request can run](streaming.md#how-long-a-request-can-run) and
+the recommended client timeouts on the same page.
+
 ## When you hit a limit
 
 You get a `429` ([Errors](errors.md)). Back off exponentially rather than retrying
