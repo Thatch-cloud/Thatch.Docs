@@ -11,6 +11,7 @@
 # API & SDKs
 
 - [API overview](api/overview.md)
+- [Streaming and long requests](api/streaming.md)
 - [Errors](api/errors.md)
 - [Rate limits & quotas](api/limits.md)
 - [SDKs](api/sdks.md)

@@ -8,6 +8,12 @@
 <!-- TODO: the canonical error envelope — code, message, request id — and confirm it
      matches what the control plane actually returns. -->
 
+## Errors during a stream or a long call
+
+A failure after a response has started cannot change its `200` status. How it
+arrives, for streamed and non-streamed calls, is described in
+[Streaming and long requests](streaming.md#errors-after-the-stream-has-started).
+
 ## Status codes
 
 | Code | Meaning | What to do |

@@ -38,8 +38,11 @@ and [Errors](errors.md).
 
 All three endpoints are live.
 
-<!-- TODO: add streaming behaviour, and the request/response shape, from the
-     generated reference rather than by hand. -->
+To receive a response as it is generated, or to run calls that take minutes, see
+[Streaming and long requests](streaming.md).
+
+<!-- TODO: add the request/response shape from the generated reference rather
+     than by hand. -->
 
 Usage figures here are scoped to the caller. Account-wide billing lives in the
 Portal — see [Usage & metering](../account/usage.md).
