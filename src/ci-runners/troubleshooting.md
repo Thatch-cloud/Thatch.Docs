@@ -34,7 +34,20 @@ See [If it doesn't work](connecting-github.md#if-it-doesnt-work).
 
 Check the job log for the time limit. See [Limits](limits.md).
 
-## A tool is missing
+## A tool or specific version is missing
 
-Language toolchains are not preinstalled. Add the setup action for your language.
-See [The runner environment](environment.md).
+Common toolchains (Rust, Node.js, Bun, Python, Go) and linkers (`clang`, `mold`,
+`lld`) are preinstalled. If your workflow needs a different version or an extra
+package, add the relevant setup action or install it with `sudo apt-get`. See
+[The runner environment](environment.md).
+
+## Cache restores or Docker builds seem slow
+
+- **Docker Buildx (`setup-buildx-action`):** Pass `driver-opts: network=host`
+  and `config-inline` pointing `docker.io` at `100.64.251.1:5001`, plus
+  `type=gha` layer caching.
+- **Actions cache:** Confirm your workflow uses `actions/cache@v4` (or a setup
+  action's `cache:` option) and [contact support](../support/contact.md) if
+  local caching is not yet enabled for your organisation.
+
+See [Caching & build speed](caching-and-speed.md) for copy-paste examples.

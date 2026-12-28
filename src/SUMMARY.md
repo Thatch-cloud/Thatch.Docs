@@ -30,6 +30,7 @@
 - [Connecting GitHub](ci-runners/connecting-github.md)
 - [Choosing a size](ci-runners/sizes.md)
 - [The runner environment](ci-runners/environment.md)
+- [Caching & build speed](ci-runners/caching-and-speed.md)
 - [Billing & allowance](ci-runners/billing.md)
 - [Limits](ci-runners/limits.md)
 - [Troubleshooting](ci-runners/troubleshooting.md)
