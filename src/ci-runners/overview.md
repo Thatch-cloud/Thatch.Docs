@@ -30,6 +30,7 @@ Read on:
 - [Connecting GitHub](connecting-github.md)
 - [Choosing a size](sizes.md)
 - [The runner environment](environment.md)
+- [Caching & build speed](caching-and-speed.md)
 - [Billing & allowance](billing.md)
 - [Limits](limits.md)
 - [Troubleshooting](troubleshooting.md)
