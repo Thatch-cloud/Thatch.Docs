@@ -35,6 +35,13 @@
 - [Limits](ci-runners/limits.md)
 - [Troubleshooting](ci-runners/troubleshooting.md)
 
+# Hardware bookings & storage
+
+- [Overview](bookings/overview.md)
+- [Object storage & S3 keys](bookings/storage.md)
+- [Container images](bookings/container-images.md)
+- [Running a job](bookings/running-a-job.md)
+
 # Support
 
 - [Troubleshooting](support/troubleshooting.md)
