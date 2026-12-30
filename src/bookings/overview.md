@@ -45,5 +45,6 @@ never touches the internet:
 - [Container images](container-images.md) — authenticate to
   `registry.thatch.cloud`, push images, and capture immutable `@sha256:`
   digests.
-- [Running a job](running-a-job.md) — mint an API key, launch a booking, read
-  `/thatch/in`, write `/thatch/out`, and download trained weights.
+- [Running a job](running-a-job.md) — launch a booking in the Portal with S3
+  input channels, read `/thatch/in`, write `/thatch/out`, and download trained
+  weights.
