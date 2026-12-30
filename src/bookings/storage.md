@@ -31,9 +31,13 @@ effect immediately in Ceph RGW.
 (`AWS4-HMAC-SHA256`), and path-style bucket URLs. Requests outside your
 organisation's bucket prefix are refused at the edge.
 
-### Using AWS CLI v2
+### Using AWS CLI
+
+Configure path-style addressing once, then export your S3 credentials:
 
 ```bash
+aws configure set default.s3.addressing_style path
+
 export AWS_ACCESS_KEY_ID="<YOUR_ACCESS_KEY_ID>"
 export AWS_SECRET_ACCESS_KEY="<YOUR_SECRET_ACCESS_KEY>"
 export AWS_DEFAULT_REGION="us-east-1"
@@ -75,24 +79,25 @@ s3.upload_file("train.parquet", "thatch-t-<tenant_id_lower>", "datasets/v1/train
 
 ## Referencing objects in a booking (`thatch://`)
 
-Inside a booking request, reference S3 prefixes with the `thatch://` URI
-scheme:
+Inside a booking request, every input and output URI must lie under your
+organisation's lowercase tenant prefix:
 
 ```text
-thatch://<TENANT_ID>/datasets/v1/
-thatch://<TENANT_ID>/models/base/
-thatch://<TENANT_ID>/out/run-001/
+thatch://tenants/<tenant_id_lower>/datasets/v1/
+thatch://tenants/<tenant_id_lower>/models/base/
+thatch://tenants/<tenant_id_lower>/out/run-001/
 ```
 
-Thatch resolves `thatch://<TENANT_ID>/<prefix>` to your bucket
+Thatch resolves `thatch://tenants/<tenant_id_lower>/<prefix>` to your bucket
 `thatch-t-<tenant_id_lower>` during `s3-stage-in` and `s3-stage-out`. A
 trailing `/` stages every object under that prefix; omitting it stages a
 single object (or prefix if multiple keys share it).
 
 ## Downloading trained outputs and logs
 
-After a booking finishes, download everything written to `/thatch/out` and
-`/thatch/logs` from your configured `output` prefix:
+After a booking finishes, download everything written to `/thatch/out` (at
+`<output>`) and `/thatch/logs` (at `<output>_logs/`) from your configured
+output prefix:
 
 ```bash
 aws --endpoint-url https://s3.thatch.cloud \

@@ -5,21 +5,7 @@ Once you have uploaded your datasets and base weights to
 [registry.thatch.cloud](container-images.md), you are ready to launch a
 Tenstorrent Blackhole booking.
 
-## 1. Mint an API key
-
-To submit and poll bookings from scripts or CI, create an API key in the
-Portal:
-
-1. Sign in at `https://app.thatch.cloud`.
-2. Open **Developers** and click **Create API key**.
-3. Copy the secret immediately — it is shown once.
-
-See [API keys](../account/api-keys.md) and
-[Authentication](../getting-started/authentication.md) for key permissions and
-rotation guidance. You can also create and monitor bookings interactively in
-the Portal under **Bookings**.
-
-## 2. Container filesystem contract
+## 1. Container filesystem contract
 
 When your container starts on a Tenstorrent card, Thatch mounts your staged
 workspace and sets the following environment variables:
@@ -28,38 +14,59 @@ workspace and sets the following environment variables:
 |---|---|---|---|
 | `/thatch/in/<channel>` | `THATCH_INPUT_DIR` (`/thatch/in`) | Read-only | Staged objects for each declared `inputs` channel (datasets, base weights, configs) |
 | `/thatch/out` | `THATCH_OUTPUT_DIR` | Read-write | Trained model weights, checkpoints, evaluation metrics — uploaded to `output` after exit |
-| `/thatch/logs` | `THATCH_LOG_DIR` | Read-write | Optional log files — uploaded under `<output>/logs/` after exit (subject to `THATCH_LOG_MAX_BYTES`) |
+| `/thatch/logs` | `THATCH_LOG_DIR` | Read-write | Optional log files — uploaded under `<output>_logs/` after exit (subject to `THATCH_LOG_MAX_BYTES`) |
 
 Write your final weights and artifacts under `$THATCH_OUTPUT_DIR` (or
 `/thatch/out`). Anything written elsewhere inside the container filesystem is
 discarded when the container exits.
 
-## 3. Submit a booking
+## 2. Launch a booking in the Portal
 
-Send a `POST` request to `https://api.thatch.cloud/v1/hardware-shape/bookings`
-with your pinned image digest, input channels, and output prefix:
+1. Sign in to `https://app.thatch.cloud` as a tenant admin for your
+   organisation.
+2. Open **Card bookings**.
+3. Fill in the **New card booking** form:
+   - **Name:** e.g. `finetune-run-001` (1–63 alphanumeric characters or
+     hyphens).
+   - **Hardware shape:** e.g. `tt-p150-t120.1x1` (1 card) up to
+     `tt-p150-t120.2x4` (8 cards).
+   - **Max runtime (seconds):** between `60` and `604800` (7 days).
+   - **Digest-pinned image:** full `@sha256:` digest from `docker push`, e.g.
+     `registry.thatch.cloud/tenants/<tenant_id_lower>/train@sha256:<64-hex>`.
+   - **S3 input channels (optional):** click **Add input** for each dataset or
+     base-weight prefix, e.g.:
+     - Channel `train` → `thatch://tenants/<tenant_id_lower>/datasets/v1/`
+     - Channel `weights` → `thatch://tenants/<tenant_id_lower>/models/base/`
+   - **Output S3 prefix:** must end with `/`, e.g.
+     `thatch://tenants/<tenant_id_lower>/out/finetune-run-001/`.
+4. Click **Launch booking**.
 
-```bash
-curl -sS -X POST https://api.thatch.cloud/v1/hardware-shape/bookings \
-  -H "Authorization: Bearer <YOUR_THATCH_API_KEY>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "finetune-run-001",
-    "class": "tt-p150-t120.1x1",
-    "max_runtime_seconds": 3600,
-    "image": "registry.thatch.cloud/tenants/<tenant_id_lower>/train@sha256:<64-hex>",
-    "inputs": [
-      {
-        "channel": "train",
-        "uri": "thatch://<TENANT_ID>/datasets/v1/"
-      },
-      {
-        "channel": "weights",
-        "uri": "thatch://<TENANT_ID>/models/base/"
-      }
-    ],
-    "output": "thatch://<TENANT_ID>/out/finetune-run-001/"
-  }'
+> **Authentication note:** Card bookings authenticate via your Portal session
+> on `app.thatch.cloud` (or a tenant-admin control token). Inference API keys
+> created for `/v1/chat/completions` are scoped strictly to model inference
+> and are refused on `/v1/hardware-shape/bookings`.
+
+Equivalent JSON payload sent to `POST /v1/hardware-shape/bookings`:
+
+```json
+{
+  "name": "finetune-run-001",
+  "class": "tt-p150-t120.1x1",
+  "max_runtime_seconds": 3600,
+  "image": "registry.thatch.cloud/tenants/<tenant_id_lower>/train@sha256:<64-hex>",
+  "network": "none",
+  "inputs": [
+    {
+      "channel": "train",
+      "uri": "thatch://tenants/<tenant_id_lower>/datasets/v1/"
+    },
+    {
+      "channel": "weights",
+      "uri": "thatch://tenants/<tenant_id_lower>/models/base/"
+    }
+  ],
+  "output": "thatch://tenants/<tenant_id_lower>/out/finetune-run-001/"
+}
 ```
 
 In this example:
@@ -69,21 +76,18 @@ In this example:
 - Objects under `s3://thatch-t-<tenant_id_lower>/models/base/` are staged to
   `/thatch/in/weights/`.
 - Everything your job writes to `/thatch/out/` is uploaded to
-  `s3://thatch-t-<tenant_id_lower>/out/finetune-run-001/`.
+  `s3://thatch-t-<tenant_id_lower>/out/finetune-run-001/`, and files written
+  to `/thatch/logs/` are uploaded to
+  `s3://thatch-t-<tenant_id_lower>/out/finetune-run-001/_logs/`.
 
-## 4. Check status and download outputs
+## 3. Monitor status and download outputs
 
-Poll the booking by ID (or watch it in `https://app.thatch.cloud` →
-**Bookings**):
+Watch the booking progress (`queued` → `running` → `ended`) under
+`https://app.thatch.cloud` → **Card bookings**, where you can also inspect the
+exit code, billed minutes, and stop a running job early if needed.
 
-```bash
-curl -sS https://api.thatch.cloud/v1/hardware-shape/bookings/<BOOKING_ID> \
-  -H "Authorization: Bearer <YOUR_THATCH_API_KEY>"
-```
-
-When `state` reaches `ended`, check `primary_status` (`Completed`, `Failed`,
-or `Stopped`) and `staging_receipt` (`outcome`, `output_bytes`, `log_bytes`).
-Then pull your trained weights and logs down from `https://s3.thatch.cloud`:
+Once `state` reaches `ended`, download your trained weights and logs from
+`https://s3.thatch.cloud`:
 
 ```bash
 aws --endpoint-url https://s3.thatch.cloud \
