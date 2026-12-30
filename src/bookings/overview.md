@@ -48,3 +48,7 @@ never touches the internet:
 - [Running a job](running-a-job.md) — launch a booking in the Portal with S3
   input channels, read `/thatch/in`, write `/thatch/out`, and download trained
   weights.
+- [End-to-end examples](examples.md) — runnable demo repository
+  ([Demo.Thatch.Bookings](https://github.com/Thatch-cloud/Demo.Thatch.Bookings))
+  covering smoke checks, training from scratch, LoRA fine-tuning, Qwen3.8 chat,
+  and document OCR.
