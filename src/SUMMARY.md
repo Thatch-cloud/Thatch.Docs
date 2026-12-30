@@ -41,6 +41,7 @@
 - [Object storage & S3 keys](bookings/storage.md)
 - [Container images](bookings/container-images.md)
 - [Running a job](bookings/running-a-job.md)
+- [End-to-end examples](bookings/examples.md)
 
 # Support
 

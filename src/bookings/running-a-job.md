@@ -93,3 +93,7 @@ Once `state` reaches `ended`, download your trained weights and logs from
 aws --endpoint-url https://s3.thatch.cloud \
   s3 cp s3://thatch-t-<tenant_id_lower>/out/finetune-run-001/ ./results/ --recursive
 ```
+
+## 4. Try complete runnable examples
+
+For ready-to-run Dockerfiles, local sandbox test scripts (`--network none --read-only`), and sample datasets covering smoke checks, training from scratch, LoRA fine-tuning, Qwen3.8 batch chat, and image OCR, see [End-to-end examples](examples.md).

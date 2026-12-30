@@ -22,6 +22,23 @@ Because booking containers run with `network: none`, install all Python and
 system packages at `docker build` time — your container cannot run `pip
 install` or download weights from Hugging Face at runtime.
 
+## Sandbox posture (`hostUsers: false` and read-only root)
+
+Booking containers execute inside Kubernetes user namespaces (`hostUsers: false`)
+with `readOnlyRootFilesystem: true`, `allowPrivilegeEscalation: false`, and all
+Linux capabilities dropped:
+
+- **Keep the default container UID `0`:** Do not set a custom non-root `USER`
+  directive (such as `USER 65532`) in your booking `Dockerfile`. Container UID
+  `0` is already mapped to an unprivileged host UID via user namespaces, and
+  the booking start barrier requires UID `0` to prepare `/run/thatch-wrapper`.
+- **Set `TMPDIR` before importing PyTorch/Transformers:** Because `/` and
+  `/tmp` are read-only, PyTorch (`torch._dynamo`) and Hugging Face libraries
+  will fail at import time if no writable temp directory exists. Bootstrap a
+  short-lived temp directory under `$THATCH_LOG_DIR/.tmp` before `import torch`
+  and delete it via `atexit` before exit. See
+  [End-to-end examples](examples.md) for a working template.
+
 ## Logging in and pushing
 
 Ask Thatch support for your organisation's scoped registry pusher credentials
