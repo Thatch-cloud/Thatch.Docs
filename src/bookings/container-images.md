@@ -39,13 +39,24 @@ Linux capabilities dropped:
   and delete it via `atexit` before exit. See
   [End-to-end examples](examples.md) for a working template.
 
-## Logging in and pushing
+## Creating registry credentials & logging in
 
-Ask Thatch support for your organisation's scoped registry pusher credentials
-if you have not received them yet, then authenticate with `docker login`:
+You can mint and revoke scoped container registry push tokens self-service in
+the Portal:
+
+1. Sign in to `https://app.thatch.cloud` and open **Storage** (`/storage`).
+2. Scroll to **Container registry credentials**, enter a label (for example
+   `ci-image-push`), and select **Create registry token**.
+3. Copy the generated username (`thatch_reg_<id>`) and one-time secret
+   (`thatch_rk_...`) — the secret is shown only once and cannot be retrieved
+   again (you can hold up to 6 active tokens per organisation and revoke any
+   token immediately from the same page).
+
+Authenticate Docker with your token:
 
 ```bash
-docker login registry.thatch.cloud -u <YOUR_REGISTRY_USER>
+echo "<YOUR_TOKEN_SECRET>" | docker login registry.thatch.cloud \
+  -u thatch_reg_<id> --password-stdin
 ```
 
 Build for `linux/amd64` and push to your tenant path:
